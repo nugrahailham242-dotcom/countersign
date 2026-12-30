@@ -1,0 +1,1 @@
+{"description":"CounterSign — two-way ASL service-counter kiosk powered by the Sign-Speak IRIS 5 API","engines":{"node":">=18"},"name":"countersign","private":true,"scripts":{"dev:live":"SIGN_SPEAK_VIA_HELPER=1 node server.mjs","dev:mock":"node server.mjs","start":"node server.mjs"},"type":"module","version":"0.2.0"}

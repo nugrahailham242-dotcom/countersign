@@ -1,0 +1,13 @@
+# Free-tier deploy blueprint (Render). SIGN_SPEAK_API_KEY is set in the
+# Render dashboard by the account owner — never commit its value here.
+services:
+  - type: web
+    name: countersign
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: "node server.mjs"
+    healthCheckPath: /api/health
+    envVars:
+      - key: SIGN_SPEAK_API_KEY
+        sync: false
