@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CounterSign — sign at the counter, be understood</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>CounterSign</h1>
+  <p class="tagline">Sign in ASL. Staff read English. Staff reply — you see it signed back.</p>
+  <p id="mode" class="mode" role="status"></p>
+</header>
+
+<main>
+  <section aria-labelledby="customer-h" class="panel">
+    <h2 id="customer-h">1 · Customer signs</h2>
+    <video id="preview" autoplay muted playsinline aria-label="Camera preview"></video>
+    <div class="row">
+      <button id="camBtn" type="button">Turn camera on</button>
+      <button id="recBtn" type="button" disabled>● Record signing</button>
+      <label class="upload">Upload a video <input id="fileInput" type="file" accept="video/*" hidden></label>
+      <button id="demoBtn" type="button">Try the demo flow</button>
+    </div>
+    <p class="hint">Frame yourself from the waist up, landscape if you can. Sign at your normal speed.</p>
+    <div id="transcript" aria-live="polite"></div>
+    <div id="intentBox" hidden>
+      <p class="intent-label">We understood:</p>
+      <p id="intentText" class="intent-text"></p>
+      <div class="row">
+        <button id="confirmBtn" type="button" class="primary">✓ Yes, that's right</button>
+        <button id="correctBtn" type="button">✗ Not quite — sign again</button>
+      </div>
+      <p class="hint">Nothing is sent to staff until you confirm. High-stakes requests always ask first.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="staff-h" class="panel">
+    <h2 id="staff-h">2 · Staff reply</h2>
+    <div id="staffInbox" aria-live="polite"><p class="empty">Confirmed customer requests appear here.</p></div>
+    <p class="hint" id="quick-h">Quick replies (tap one, edit if needed, then sign it):</p>
+    <div id="quickReplies" class="row" role="group" aria-labelledby="quick-h"></div>
+    <label for="replyText">Type a reply — it will be signed back with captions:</label>
+    <textarea id="replyText" rows="3" maxlength="500" placeholder="Your refill will be ready in fifteen minutes."></textarea>
+    <div class="row"><button id="replyBtn" type="button" class="primary">Sign this reply</button></div>
+    <video id="avatarVideo" controls playsinline aria-label="ASL avatar reply"></video>
+    <p id="avatarCaption" class="caption" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="receipt-h" class="panel">
+    <h2 id="receipt-h">3 · Session summary</h2>
+    <ol id="receipt"><li class="empty">Nothing yet — confirmed requests and signed replies will be listed here.</li></ol>
+    <div class="row">
+      <button id="printBtn" type="button">Print summary</button>
+      <button id="clearBtn" type="button">Clear everything (privacy)</button>
+    </div>
+  </section>
+</main>
+
+<footer><p>Prototype for the IRIS 5 Hackathon · Powered by the Sign-Speak API · No video is stored by this page.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+:root { color-scheme: light; --ink:#14213d; --accent:#0b5cad; --ok:#0a7a42; --warn:#b3540a; --bg:#f4f7fb; --card:#fff; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); font-size:20px; line-height:1.45; }
+header, main, footer { max-width: 980px; margin: 0 auto; padding: 16px 20px; }
+h1 { font-size: 44px; margin: 8px 0 0; }
+.tagline { font-size: 24px; margin: 4px 0; }
+.mode { font-weight: 600; color: var(--accent); }
+.panel { background:var(--card); border:2px solid #d5e0ee; border-radius:16px; padding:20px; margin:18px 0; }
+h2 { margin-top:0; font-size:28px; }
+video { width:100%; max-height:420px; background:#0d1526; border-radius:12px; }
+.row { display:flex; flex-wrap:wrap; gap:12px; margin:14px 0; }
+button, .upload { font-size:20px; padding:14px 20px; border-radius:12px; border:2px solid var(--ink); background:#fff; cursor:pointer; }
+button.primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:700; }
+button:focus-visible, .upload:focus-visible, textarea:focus-visible { outline:4px solid #f2b705; outline-offset:2px; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+textarea { width:100%; font-size:20px; padding:12px; border-radius:12px; border:2px solid #9db4cf; }
+.hint { color:#43536b; font-size:17px; }
+.line { font-size:28px; font-weight:600; margin:8px 0; }
+.conf { font-size:17px; font-weight:700; color:var(--ok); }
+.conf.low { color:var(--warn); }
+.mock-note { background:#fff3d6; border:2px solid #f2b705; border-radius:10px; padding:10px 14px; font-size:17px; }
+.intent-label { margin-bottom:2px; font-weight:700; }
+.intent-text { font-size:26px; margin:2px 0 8px; }
+.confirmed { font-size:24px; font-weight:700; color:var(--ok); }
+.caption { font-size:26px; font-weight:600; min-height:1.4em; }
+.empty { color:#43536b; }
+#receipt li { margin:6px 0; }
+footer { color:#43536b; font-size:16px; }
+.chip { font-size:17px; padding:10px 14px; border-radius:999px; border-color:#9db4cf; text-align:left; }
+.chip:hover { border-color:var(--accent); color:var(--accent); }
+@media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+@media print {
+  header .mode, footer, video, button, .upload, textarea, #quickReplies, .hint, #intentBox { display:none !important; }
+  body { background:#fff; font-size:16px; }
+  .panel { border:none; padding:8px 0; margin:8px 0; }
+}
